@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Analytics | Real-Time Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span>StellarDash</span>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-section="dashboard"><i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-section="real-time"><i data-lucide="activity"></i> <span>Real-Time</span></li>
+                <li class="nav-item" data-section="statistics"><i data-lucide="bar-chart-3"></i> <span>Statistics</span>
+                </li>
+                <li class="nav-item" data-section="audience"><i data-lucide="users"></i> <span>Audience</span></li>
+                <li class="nav-item" data-section="settings"><i data-lucide="settings"></i> <span>Settings</span></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya" alt="User">
+                    <div class="user-info">
+                        <span class="user-name">Admin Priya</span>
+                        <span class="user-role">Lead Analyst</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search analytics...">
+                </div>
+                <div class="top-actions">
+                    <div class="status-indicator">
+                        <span class="pulse"></span>
+                        Live Update
+                    </div>
+                    <i data-lucide="bell" class="icon-btn"></i>
+                    <button id="download-report-btn" class="upgrade-btn">Download Report</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <div id="section-dashboard" class="content-section active">
+                <section class="overview-cards">
+                    <div class="card stat-card">
+                        <div class="card-header">
+                            <span class="card-title">Active Users</span>
+                            <i data-lucide="users" class="icon-pink"></i>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="active-users">2,481</h2>
+                            <span class="trend positive"><i data-lucide="trending-up"></i> +12.5%</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header">
+                            <span class="card-title">Total Revenue</span>
+                            <i data-lucide="dollar-sign" class="icon-blue"></i>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="total-revenue">$45,290</h2>
+                            <span class="trend positive"><i data-lucide="trending-up"></i> +8.2%</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header">
+                            <span class="card-title">Sessions</span>
+                            <i data-lucide="clock" class="icon-beige"></i>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="total-sessions">12,405</h2>
+                            <span class="trend negative"><i data-lucide="trending-down"></i> -2.4%</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header">
+                            <span class="card-title">Conversion Rate</span>
+                            <i data-lucide="percent" class="icon-pink"></i>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="conversion-rate">3.12%</h2>
+                            <span class="trend positive"><i data-lucide="trending-up"></i> +5.7%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="charts-grid">
+                    <div class="card main-chart">
+                        <div class="card-header">
+                            <h3>Traffic Analytics (Real-Time)</h3>
+                            <div class="chart-filters">
+                                <span class="active">Daily</span>
+                                <span>Weekly</span>
+                                <span>Monthly</span>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card secondary-chart">
+                        <div class="card-header">
+                            <h3>Device Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="deviceChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="recent-activity">
+                    <div class="card table-card">
+                        <div class="card-header">
+                            <h3>Recent Transactions</h3>
+                            <button class="view-all">View All</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Customer</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Real-Time Section -->
+            <div id="section-real-time" class="content-section">
+                <div class="section-header">
+                    <h2>Real-Time Live Feed</h2>
+                    <p>Monitoring global traffic and events in millisecond precision.</p>
+                </div>
+                <div class="real-time-grid">
+                    <div class="card active-map">
+                        <div class="card-header">
+                            <h3>Global Live Visitors</h3>
+                        </div>
+                        <div class="map-placeholder">
+                            <i data-lucide="globe" class="globe-icon"></i>
+                            <div class="ping-point" style="top: 30%; left: 20%;"></div>
+                            <div class="ping-point" style="top: 50%; left: 70%;"></div>
+                            <div class="ping-point" style="top: 80%; left: 40%;"></div>
+                        </div>
+                    </div>
+                    <div class="card live-events">
+                        <div class="card-header">
+                            <h3>Live Event Stream</h3>
+                        </div>
+                        <ul id="event-stream" class="event-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div id="section-statistics" class="content-section">
+                <div class="section-header">
+                    <h2>Advanced Statistics</h2>
+                    <p>Performance analysis and historical growth tracking.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="card wide-card">
+                        <div class="card-header">
+                            <h3>Revenue vs Projections</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="statBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>System Uptime</h3>
+                        </div>
+                        <div class="circular-progress">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="99, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.35" class="percentage">99.9%</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audience Section -->
+            <div id="section-audience" class="content-section">
+                <div class="section-header">
+                    <h2>Audience Demographics</h2>
+                    <p>Understand who your users are and where they come from.</p>
+                </div>
+                <div class="audience-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Top Countries</h3>
+                        </div>
+                        <ul class="country-list">
+                            <li><span>United States</span> <strong>45%</strong></li>
+                            <li><span>United Kingdom</span> <strong>12%</strong></li>
+                            <li><span>India</span> <strong>10%</strong></li>
+                            <li><span>Germany</span> <strong>8%</strong></li>
+                            <li><span>Others</span> <strong>25%</strong></li>
+                        </ul>
+                    </div>
+                    <div class="card wide-card">
+                        <div class="card-header">
+                            <h3>User Retention Rate</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="audienceLineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section (The "Main Part") -->
+            <div id="section-settings" class="content-section">
+                <div class="section-header">
+                    <h2>Account & Dashboard Settings</h2>
+                    <p>Customize your workspace, theme, and security preferences.</p>
+                </div>
+                <div class="settings-grid">
+                    <div class="card profile-settings">
+                        <div class="card-header">
+                            <h3>Profile Information</h3>
+                        </div>
+                        <form id="profile-form" class="settings-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="setting-name" value="Priya Jha">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="setting-email" value="priya@stellar.dash">
+                            </div>
+                            <button type="submit" class="save-btn">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="card theme-settings">
+                        <div class="card-header">
+                            <h3>Appearance</h3>
+                        </div>
+                        <div class="theme-options">
+                            <p>Choose your workspace theme:</p>
+                            <div class="theme-grid">
+                                <div class="theme-swatch active" data-theme="default" style="background: #FDFBF7;"
+                                    title="Beige Classic"></div>
+                                <div class="theme-swatch" data-theme="ocean" style="background: #E0F4FF;"
+                                    title="Ocean Blue"></div>
+                                <div class="theme-swatch" data-theme="sunset" style="background: #FFEBEE;"
+                                    title="Sunset Pink"></div>
+                                <div class="theme-swatch" data-theme="dark" style="background: #2D3436;"
+                                    title="Midnight Dark"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card notification-settings">
+                        <div class="card-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="toggle-group">
+                            <div class="toggle-item">
+                                <span>Email Alerts</span>
+                                <input type="checkbox" id="email-tgl" checked>
+                            </div>
+                            <div class="toggle-item">
+                                <span>Real-time Desktop Alerts</span>
+                                <input type="checkbox" id="desktop-tgl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
